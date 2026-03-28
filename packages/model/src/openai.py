@@ -2,7 +2,7 @@ import os
 from .base import BaseProvider
 import json
 from typing import AsyncGenerator
-from packages_top.xsschema import GenerateRequest, GenerateResponse
+from packages_top.xsschema import GenerateRequest, GenerateResponse, EmbedRequest, EmbedResponse
 from packages_top.xsfetch import xsfetch
 
 class OpenAIProvider(BaseProvider):
@@ -58,3 +58,27 @@ class OpenAIProvider(BaseProvider):
                         yield delta["content"]
                 except Exception:
                     continue
+
+    async def embed(self, request: EmbedRequest) -> EmbedResponse:
+        url = f"{self.base_url}/embeddings"
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "User-Agent": "Mozilla/5.0"
+        }
+        payload = {
+            "model": request.model,
+            "input": request.input
+        }
+        res = await xsfetch.post(url, headers=headers, json_data=payload)
+        
+        usage = res.get("usage", {})
+        # OpenAI returns {"data": [{"embedding": [...]}]}
+        embedding_vector = []
+        if "data" in res and len(res["data"]) > 0:
+            embedding_vector = res["data"][0].get("embedding", [])
+            
+        return EmbedResponse(
+            embedding=embedding_vector,
+            model=request.model,
+            usage={"prompt_tokens": usage.get("prompt_tokens", 0)}
+        )

@@ -18,3 +18,13 @@ class GenerateResponse(BaseModel):
     model: str
     usage: Optional[Dict[str, int]] = None
     finish_reason: Optional[str] = None
+
+class EmbedRequest(BaseModel):
+    model: str
+    input: str # Chấp nhận input dạng string hoặc tương lai có thể là mảng string
+    options: Optional[Dict[str, Any]] = None
+
+class EmbedResponse(BaseModel):
+    embedding: List[float] # Mảng các số thực vector
+    model: str
+    usage: Optional[Dict[str, int]] = None

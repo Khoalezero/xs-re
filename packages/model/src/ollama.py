@@ -1,7 +1,7 @@
 import json
 from typing import AsyncGenerator
 from .base import BaseProvider
-from packages_top.xsschema import GenerateRequest, GenerateResponse
+from packages_top.xsschema import GenerateRequest, GenerateResponse, EmbedRequest, EmbedResponse
 from packages_top.xsfetch import xsfetch
 
 class OllamaProvider(BaseProvider):
@@ -39,3 +39,16 @@ class OllamaProvider(BaseProvider):
                     yield data["message"]["content"]
             except Exception:
                 continue
+
+    async def embed(self, request: EmbedRequest) -> EmbedResponse:
+        url = f"{self.base_url}/api/embeddings"
+        payload = {
+            "model": request.model,
+            "prompt": request.input
+        }
+        res = await xsfetch.post(url, headers={}, json_data=payload)
+        return EmbedResponse(
+            embedding=res.get("embedding", []),
+            model=request.model,
+            usage={}
+        )
