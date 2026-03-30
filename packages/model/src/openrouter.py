@@ -1,7 +1,7 @@
 import os
-from .openai import OpenAIProvider
+from .compatible import BaseCompatibleProvider
 
-class OpenRouterProvider(OpenAIProvider):
+class OpenRouterProvider(BaseCompatibleProvider):
     def __init__(
         self,
         api_key: str = "",

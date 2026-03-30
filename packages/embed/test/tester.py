@@ -1,5 +1,5 @@
 import os
-from packages.embed.src.core import embed
+from packages.embed.src.core import embed, _resolve_provider
 
 def _get_model(env_key, prefix, default):
     m = os.getenv(env_key, default)
@@ -9,19 +9,14 @@ def _get_model(env_key, prefix, default):
 def choose_model():
     models = []
     
-    # 🌟 Ưu tiên nạp thẳng model từ file .env
-    env_model = os.getenv("EMBED_MODEL")
-    if env_model:
-        models.append(("Từ file .env", env_model))
+    # 🌟 Đồng bộ hiển thị với phần Generate theo yêu cầu
+    if os.getenv("HF_TOKEN"): 
+        models.append(("HuggingFace", _get_model("HF_MODEL", "hf", "openai/gpt-oss-120b")))
         
-    if os.getenv("OLLAMA_HOST") or os.getenv("OLLAMA_MODEL"): 
-        models.append(("Ollama (Local)", _get_model("OLLAMA_EMBED_MODEL", "ollama", "nomic-embed-text")))
+    if os.getenv("GEMINI_API_KEY"): 
+        models.append(("Gemini", _get_model("GEMINI_MODEL", "gemini", "gemini-3-flash-preview")))
         
-    if os.getenv("HF_TOKEN"): models.append(("HuggingFace", _get_model("HF_EMBED_MODEL", "hf", "BAAI/bge-m3")))
-    if os.getenv("OPENAI_API_KEY"): models.append(("OpenAI", _get_model("OPENAI_EMBED_MODEL", "openai", "text-embedding-3-small")))
-    if os.getenv("GEMINI_API_KEY"): models.append(("Gemini", _get_model("GEMINI_EMBED_MODEL", "gemini", "text-embedding-004")))
-        
-    print("\n🤖 [CHỌN MODEL TỪ API KEY ĐANG CÓ]")
+    print("\n🤖 [CHỌN MODEL ĐANG CÓ]")
     for i, (n, m) in enumerate(models):
         # Ẩn tiền tố (vd hf/) khi in ra hiển thị
         display_m = m.split("/", 1)[-1] if "/" in m else m

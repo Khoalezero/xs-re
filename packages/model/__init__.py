@@ -1,4 +1,4 @@
-# Re-export từ src/ — giữ API bên ngoài không đổi
-from .src import BaseProvider, OllamaProvider, OpenAIProvider, HuggingFaceProvider, OpenRouterProvider, GeminiProvider
+# Re-export tử src/ — giữ API bên ngoài không đổi
+from .src import BaseCompatibleProvider, HuggingFaceProvider, OpenRouterProvider, GeminiProvider
 
-__all__ = ["BaseProvider", "OllamaProvider", "OpenAIProvider", "HuggingFaceProvider", "OpenRouterProvider", "GeminiProvider"]
+__all__ = ["BaseCompatibleProvider", "HuggingFaceProvider", "OpenRouterProvider", "GeminiProvider"]

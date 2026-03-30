@@ -14,11 +14,7 @@ def choose_model():
     if env_model:
         models.append(("Từ file .env", env_model))
         
-    if os.getenv("OLLAMA_HOST") or os.getenv("OLLAMA_MODEL"): 
-        models.append(("Ollama (Local)", _get_model("OLLAMA_MODEL", "ollama", "llama3")))
-        
     if os.getenv("HF_TOKEN"): models.append(("HuggingFace", _get_model("HF_MODEL", "hf", "openai/gpt-oss-120b:groq")))
-    if os.getenv("OPENAI_API_KEY"): models.append(("OpenAI", _get_model("OPENAI_MODEL", "openai", "gpt-4o")))
     if os.getenv("GEMINI_API_KEY"): models.append(("Gemini", _get_model("GEMINI_MODEL", "gemini", "gemini-1.5-pro")))
     if os.getenv("OPENROUTER_API_KEY"): models.append(("OpenRouter", _get_model("OPENROUTER_MODEL", "openrouter", "anthropic/claude-3-haiku")))
         

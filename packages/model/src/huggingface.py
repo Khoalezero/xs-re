@@ -1,9 +1,9 @@
 import os
-from .openai import OpenAIProvider
+from .compatible import BaseCompatibleProvider
 from packages_top.xsschema import EmbedRequest, EmbedResponse
 from packages_top.xsfetch import xsfetch
 
-class HuggingFaceProvider(OpenAIProvider):
+class HuggingFaceProvider(BaseCompatibleProvider):
     def __init__(
         self,
         api_key: str = "",

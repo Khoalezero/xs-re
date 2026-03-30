@@ -1,21 +1,21 @@
 from typing import List, Union
 from packages_top.xsschema import EmbedRequest
-from packages.model import OllamaProvider, OpenAIProvider, HuggingFaceProvider, OpenRouterProvider, GeminiProvider
+from packages.model import HuggingFaceProvider, OpenRouterProvider, GeminiProvider
 
-def _resolve_provider(model_string: str):
-    """Phân tích tiền tố model để chọn đúng Provider."""
-    if model_string.startswith("ollama/"):
-        return OllamaProvider(), model_string.replace("ollama/", "")
-    elif model_string.startswith("openai/"):
-        return OpenAIProvider(), model_string.replace("openai/", "")
-    elif model_string.startswith("hf/"):
-        return HuggingFaceProvider(), model_string.replace("hf/", "")
-    elif model_string.startswith("or/"):
-        return OpenRouterProvider(), model_string.replace("or/", "")
-    elif model_string.startswith("gemini/"):
-        return GeminiProvider(), model_string.replace("gemini/", "")
-    # Default fallback
-    return OllamaProvider(), model_string
+import os
+
+def _resolve_provider(model_string: str = ""):
+    """Xác định Provider (CHỐT DUY NHẤT EMBED_MODEL)"""
+    # Lấy duy nhất từ biến môi trường
+    model_string = os.getenv("EMBED_MODEL")
+
+    # Đảm bảo luôn có tiền tố hf/
+    if model_string and not model_string.startswith("hf/"):
+        model_string = f"hf/{model_string}"
+
+    # Luôn trả về HuggingFaceProvider (hoặc provider chứa model chuẩn đó)
+    # Ở đây chúng ta chốt dùng HF cho E5-small
+    return HuggingFaceProvider(), model_string.replace("hf/", "")
 
 
 async def embed(model: str, input_text: Union[str, List[str]], **kwargs) -> List[float]:

@@ -1,0 +1,11 @@
+# Loại bỏ các tệp không cần thiết và bảo mật khỏi Docker image.
+.env
+.venv
+__pycache__
+.git
+.gitignore
+*.pyc
+*.pyo
+*.pyd
+.db
+.ipynb_checkpoints
